@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>macOS Chat</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login/Register Screen -->
+    <div id="auth-screen" class="auth-screen">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="window-controls">
+                    <div class="control close"></div>
+                    <div class="control minimize"></div>
+                    <div class="control maximize"></div>
+                </div>
+                <h1>macOS Chat</h1>
+            </div>
+            
+            <div class="auth-content">
+                <div id="login-form" class="auth-form active">
+                    <h2>Welcome Back</h2>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="login-username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="Password" required>
+                    </div>
+                    <button id="login-btn" class="auth-btn">Sign In</button>
+                    <p class="auth-switch">Don't have an account? <span id="show-register">Sign up</span></p>
+                </div>
+                
+                <div id="register-form" class="auth-form">
+                    <h2>Create Account</h2>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="register-username" placeholder="Choose Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="register-password" placeholder="Create Password" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirm-password" placeholder="Confirm Password" required>
+                    </div>
+                    <button id="register-btn" class="auth-btn">Create Account</button>
+                    <p class="auth-switch">Already have an account? <span id="show-login">Sign in</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Application -->
+    <div id="chat-app" class="chat-app hidden">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span id="current-username" class="username"></span>
+                        <span class="status online">Online</span>
+                    </div>
+                </div>
+                <button id="logout-btn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+            
+            <div class="chat-tabs">
+                <button id="global-tab" class="tab-btn active">
+                    <i class="fas fa-globe"></i>
+                    Global Chat
+                </button>
+                <button id="private-tab" class="tab-btn">
+                    <i class="fas fa-user-friends"></i>
+                    Private Chats
+                </button>
+            </div>
+            
+            <div class="chat-list">
+                <div id="global-chat-item" class="chat-item active">
+                    <div class="chat-avatar">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="chat-info">
+                        <span class="chat-name">Global Chat</span>
+                        <span class="last-message">Welcome to the chat!</span>
+                    </div>
+                    <div class="unread-count hidden">0</div>
+                </div>
+            </div>
+            
+            <div class="online-users">
+                <h3>Online Users</h3>
+                <div id="users-list"></div>
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <i class="fas fa-globe"></i>
+                    <span id="current-chat-name">Global Chat</span>
+                </div>
+                <div class="chat-actions">
+                    <button class="action-btn">
+                        <i class="fas fa-phone"></i>
+                    </button>
+                    <button class="action-btn">
+                        <i class="fas fa-video"></i>
+                    </button>
+                    <button class="action-btn">
+                        <i class="fas fa-info-circle"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="messages-container" class="messages-container">
+                <div class="welcome-message">
+                    <i class="fas fa-comments"></i>
+                    <h3>Welcome to macOS Chat!</h3>
+                    <p>Start chatting with users around the world</p>
+                </div>
+            </div>
+            
+            <div class="message-input-container">
+                <div class="message-input">
+                    <button class="emoji-btn">
+                        <i class="fas fa-smile"></i>
+                    </button>
+                    <input type="text" id="message-input" placeholder="Type a message..." maxlength="500">
+                    <button id="send-btn" class="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emoji Picker -->
+    <div id="emoji-picker" class="emoji-picker hidden">
+        <div class="emoji-grid">
+            <span class="emoji">😀</span><span class="emoji">😃</span><span class="emoji">😄</span><span class="emoji">😁</span>
+            <span class="emoji">😅</span><span class="emoji">😂</span><span class="emoji">🤣</span><span class="emoji">😊</span>
+            <span class="emoji">😇</span><span class="emoji">🙂</span><span class="emoji">🙃</span><span class="emoji">😉</span>
+            <span class="emoji">😌</span><span class="emoji">😍</span><span class="emoji">🥰</span><span class="emoji">😘</span>
+            <span class="emoji">😗</span><span class="emoji">😙</span><span class="emoji">😚</span><span class="emoji">😋</span>
+            <span class="emoji">😛</span><span class="emoji">😝</span><span class="emoji">😜</span><span class="emoji">🤪</span>
+            <span class="emoji">🤨</span><span class="emoji">🧐</span><span class="emoji">🤓</span><span class="emoji">😎</span>
+            <span class="emoji">🤩</span><span class="emoji">🥳</span><span class="emoji">😏</span><span class="emoji">😒</span>
+            <span class="emoji">😞</span><span class="emoji">😔</span><span class="emoji">😟</span><span class="emoji">😕</span>
+            <span class="emoji">🙁</span><span class="emoji">☹️</span><span class="emoji">😣</span><span class="emoji">😖</span>
+            <span class="emoji">👍</span><span class="emoji">👎</span><span class="emoji">👌</span><span class="emoji">✌️</span>
+            <span class="emoji">🤞</span><span class="emoji">🤟</span><span class="emoji">🤘</span><span class="emoji">🤙</span>
+            <span class="emoji">❤️</span><span class="emoji">🧡</span><span class="emoji">💛</span><span class="emoji">💚</span>
+            <span class="emoji">💙</span><span class="emoji">💜</span><span class="emoji">🖤</span><span class="emoji">🤍</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
